@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven H Bids &amp; Billing — Website UI Mockup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root{
+    --ink:#1F262C; --muted:#5B6770; --soft:#3A444C;
+    --ground:#EEF1F3; --panel:#FFFFFF; --line:#D8DEE3; --hairline:#E4E9EC;
+    --graphite:#232B33; --graphite2:#2B343D;
+    --steel:#26547C; --steel-dark:#1D405E;
+    --orange:#E07B1A;
+    --green:#156F45; --green-bg:#E2F2E9;
+    --amber:#8A5B00; --amber-bg:#FFF1DC;
+    --red:#A8352C; --red-bg:#FAE8E6;
+    --blue-bg:#E6EEF5;
+    --display:'Barlow Semi Condensed','Arial Narrow',sans-serif;
+    --body:'IBM Plex Sans',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);font-family:var(--body);color:var(--ink);font-size:14px}
+  a{color:var(--steel);text-decoration:none}
+  a:hover{color:var(--steel-dark)}
+  button{font-family:var(--body);cursor:pointer}
+
+  /* ---- mockup switcher (not part of the product UI) ---- */
+  .mock-strip{position:sticky;top:0;z-index:50;background:#11161B;color:#B9C2CA;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 16px;font-size:12px;border-bottom:1px solid #000}
+  .mock-strip strong{color:#F4F6F7;letter-spacing:1px;font-family:var(--display);font-weight:600;margin-right:6px}
+  .mock-strip a{color:#B9C2CA;padding:4px 9px;border:1px solid #39434C;border-radius:2px;white-space:nowrap}
+  .mock-strip a:hover{color:#fff;border-color:#5B6770}
+  .mock-strip a.on{background:var(--orange);color:#1F262C;border-color:var(--orange);font-weight:600}
+
+  .screen{display:none;min-height:calc(100vh - 42px)}
+  .screen.on{display:flex;flex-direction:column}
+
+  /* ---- hidden figures (password protected) ---- */
+  body.locked .money{filter:blur(7px);user-select:none;pointer-events:none}
+  .eyebtn{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid #4A555F;color:#B9C2CA;padding:5px 10px;border-radius:2px;font-size:12px;font-weight:500}
+  .eyebtn:hover{color:#fff;border-color:#8A949D}
+  .eyebtn svg{width:16px;height:16px;flex:none}
+  body.locked .eye-when-open{display:none}
+  body:not(.locked) .eye-when-locked{display:none}
+
+  /* ---- product top bar ---- */
+  .topbar{background:var(--graphite);display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;padding:0 24px;min-height:56px}
+  .brand{display:flex;align-items:center;gap:10px;padding:10px 0;margin-right:16px}
+  .plate{background:var(--orange);color:#1F262C;font-family:var(--display);font-weight:700;font-size:17px;padding:3px 8px;letter-spacing:1px}
+  .brand-name{color:#F4F6F7;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:1.5px}
+  .modtabs{display:flex;align-items:stretch;gap:4px}
+  .modtabs a{display:flex;align-items:center;padding:0 18px;color:#B9C2CA;font-weight:500;font-size:14px}
+  .modtabs a.active{color:#fff;font-weight:600;background:var(--graphite2);box-shadow:inset 0 -3px 0 var(--orange)}
+  .topbar .right{margin-left:auto;display:flex;align-items:center;gap:14px}
+  .topbar .right>a{color:#B9C2CA;font-size:13px;font-weight:500}
+  .topbar .right>a.active{color:#fff;font-weight:600;box-shadow:inset 0 -3px 0 var(--orange);align-self:stretch;display:flex;align-items:center}
+  .who{display:flex;align-items:center;gap:8px;color:#F4F6F7;font-size:13px}
+  .avatar{width:28px;height:28px;background:var(--steel);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;border-radius:2px}
+
+  main{flex:1;width:100%;max-width:1360px;margin:0 auto;padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px}
+  h1{margin:0;font-family:var(--display);font-weight:700;font-size:32px}
+  h2{margin:0;font-family:var(--display);font-weight:600;font-size:19px}
+  .sub{margin:0;font-size:13px;color:var(--muted)}
+  .pagehead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px}
+  .pagehead .grow{display:flex;flex-direction:column;gap:4px;margin-right:auto}
+  .crumb{font-size:13px;color:var(--muted)}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--steel);color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:2px;border:none}
+  .btn:hover{background:var(--steel-dark);color:#fff}
+  .btn.ghost{background:#fff;color:var(--steel);border:1px solid var(--steel)}
+  .btn.ghost:hover{background:var(--blue-bg)}
+  .btn.ok{background:var(--green)}
+  .btn.no{background:#fff;color:var(--red);border:1px solid #C8938E}
+  .btn.disabled{background:#F4F6F7;border:1px dashed #B9C2CA;color:var(--muted);font-weight:500;cursor:default}
+  .btn.sm{padding:6px 12px;font-size:12.5px}
+
+  .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .filters label{font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+  select,input,textarea{padding:8px 10px;border:1px solid #B9C2CA;border-radius:2px;background:#fff;font-family:var(--body);font-size:13px;color:var(--ink)}
+  textarea{resize:vertical}
+  .filters .search{margin-left:auto;width:240px;max-width:100%}
+
+  .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--steel);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+  .tile.green{border-top-color:var(--green)} .tile.orange{border-top-color:var(--orange)}
+  .tile.grey{border-top-color:var(--muted)} .tile.red{border-top-color:var(--red)}
+  .tile .k{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .tile .v{font-family:var(--mono);font-weight:600;font-size:22px;font-variant-numeric:tabular-nums}
+  @media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  .tablewrap{background:var(--panel);border:1px solid var(--line);overflow-x:auto}
+  .thead,.trow{display:grid;gap:0 16px;padding:12px 20px;align-items:center}
+  .thead{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--graphite)}
+  .trow{border-bottom:1px solid var(--hairline);font-size:13.5px;color:var(--ink);padding:13px 20px}
+  a.trow:hover{background:#F7F9FA;color:var(--ink)}
+  .mono{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+  .id{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--steel)}
+  .dim{color:var(--soft)} .faint{color:var(--muted)}
+  .r{text-align:right}
+  .late{color:var(--amber);font-weight:600}
+  .chip{display:inline-block;padding:3px 8px;border-radius:2px;font-size:11.5px;font-weight:600}
+  .chip.recv{background:var(--blue-bg);color:var(--steel)}
+  .chip.sent{background:var(--amber-bg);color:var(--amber)}
+  .chip.ok{background:var(--green-bg);color:var(--green)}
+  .chip.no{background:var(--red-bg);color:var(--red)}
+  .chip.dark{background:var(--graphite);color:#F4F6F7}
+  .chip.grey{background:#EDF0F2;color:var(--muted)}
+
+  .card{background:var(--panel);border:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+  .card .cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--graphite);padding-bottom:10px}
+  .twocol{display:flex;flex-wrap:wrap;gap:18px;align-items:stretch}
+  .twocol>section{flex:1 1 400px;min-width:0}
+  .kv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 16px;font-size:13.5px}
+  .kv .k{color:var(--muted)}
+  .lbl{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .note{background:#F4F6F7;border:1px solid var(--hairline);padding:12px 14px;font-size:12.5px;line-height:1.55;color:var(--soft)}
+  .banner{padding:14px 18px;font-size:13.5px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  .banner.ok{background:var(--green-bg);border:1px solid #9CCDB2;border-left:4px solid var(--green);color:#11402A}
+  .banner.no{background:var(--red-bg);border:1px solid #E3B6B1;border-left:4px solid var(--red);color:#5E2520}
+  .banner.warn{background:var(--amber-bg);border:1px solid #EBCB9A;border-left:4px solid var(--orange);color:#5E4206}
+  .scopechip{padding:2px 8px;border:1px solid #B9C2CA;border-radius:2px;font-size:11.5px;font-weight:500;color:var(--soft)}
+  .filerow{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;background:#F4F6F7;border:1px solid var(--hairline);font-size:13px;color:var(--ink)}
+
+  .jobband{background:var(--graphite2);color:#F4F6F7;padding:18px 32px;display:flex;flex-wrap:wrap;gap:12px 48px;align-items:flex-end}
+  .jobband .crumb,.jobband .crumb a{color:#B9C2CA}
+  .jobband h1{font-size:26px}
+  .jobband .sub{color:#B9C2CA}
+  .jobband .mono-lt{font-family:var(--mono);font-size:12px;color:#F4F6F7}
+  .meta{display:grid;grid-template-columns:repeat(3,auto);gap:10px 36px;font-size:13px}
+  .meta .k{font-size:10.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#B9C2CA}
+  .meta>div{display:flex;flex-direction:column;gap:2px}
+  .subtabs{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 32px;overflow-x:auto}
+  .subtabs a{display:flex;align-items:center;padding:13px 16px;color:var(--muted);font-weight:500;font-size:14px;white-space:nowrap}
+  .subtabs a.active{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--steel)}
+
+  .claimbar{height:26px;display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;font-size:11.5px;font-weight:600;letter-spacing:.5px}
+  .claimbar .full{flex:1;background:var(--steel);color:#fff;display:flex;align-items:center;justify-content:center}
+  .claimbar .p80{flex:4;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center}
+  .claimbar .p20{flex:1;background:repeating-linear-gradient(45deg,#FFF1DC,#FFF1DC 6px,#F5DFB8 6px,#F5DFB8 12px);color:#5E4206;display:flex;align-items:center;justify-content:center}
+  .minibar{flex:none;width:62px;height:8px;background:var(--hairline);border-radius:1px;overflow:hidden;display:inline-flex}
+  .minibar i{display:block;height:8px;background:var(--steel)}
+
+  .moneyband{background:var(--graphite);color:#F4F6F7;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
+  .moneyband h2{font-size:17px;letter-spacing:.5px;margin-right:auto}
+  .moneyband .k{font-size:10.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#B9C2CA}
+  .moneyband .v{font-family:var(--mono);font-size:16px;font-variant-numeric:tabular-nums}
+  .moneyband>div{display:flex;flex-direction:column;gap:2px}
+
+  .toggle{padding:4px 12px;border-radius:2px;font-size:12px;font-weight:600;border:1px solid #B9C2CA;background:#fff;color:var(--muted)}
+  .toggle.on{background:var(--steel);border-color:var(--steel);color:#fff}
+
+  .tl{display:flex;gap:10px;align-items:baseline;font-size:13px}
+  .tl .dot{width:10px;height:10px;border-radius:2px;flex:none;transform:translateY(1px);background:var(--green)}
+  .tl .dot.now{background:var(--orange)}
+  .tl .d{font-family:var(--mono);font-size:12px;color:var(--muted);width:52px;flex:none}
+
+  /* login */
+  .login{flex:1;display:flex;flex-wrap:wrap}
+  .login .left{flex:1 1 420px;min-width:0;background:var(--graphite);color:#F4F6F7;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:56px}
+  .login .left h1{font-size:46px;line-height:1.08}
+  .login .left p{margin:0;max-width:42ch;color:#B9C2CA;font-size:15px;line-height:1.6}
+  .tick{display:flex;align-items:baseline;gap:10px;font-size:14px;color:#DDE3E8}
+  .tick i{width:10px;height:10px;background:var(--orange);flex:none;transform:translateY(1px)}
+  .login .right{flex:999 1 560px;min-width:0;display:flex;align-items:center;justify-content:center;padding:48px 32px}
+  .logincard{background:#fff;border:1px solid var(--line);border-top:3px solid var(--orange);width:100%;max-width:420px;padding:40px;display:flex;flex-direction:column;gap:22px}
+  .logincard h2{font-size:28px;font-weight:700}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field label{font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+  .field input,.field select,.field textarea{width:100%;padding:10px 12px;font-size:14px}
+  .field .hint{font-size:11.5px;color:var(--muted)}
+  .footnote{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted);border-top:1px solid var(--hairline);padding-top:16px}
+
+  /* modals */
+  .modal{position:fixed;inset:0;background:rgba(17,22,27,.55);display:flex;align-items:flex-start;justify-content:center;z-index:100;padding:40px 20px;overflow:auto}
+  .modal[hidden]{display:none}
+  .mbox{background:#fff;border:1px solid var(--line);border-top:3px solid var(--steel);width:100%;max-width:520px;padding:28px 30px;display:flex;flex-direction:column;gap:16px}
+  .mbox h2{font-size:22px;font-weight:700;font-family:var(--display)}
+  .mbox .mfoot{display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--hairline);padding-top:16px}
+  .mbox .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){.mbox .row2{grid-template-columns:1fr}}
+  .err{color:var(--red);font-size:12.5px;font-weight:500;margin:0}
+
+  .cols-bids{grid-template-columns:135px 160px minmax(185px,1fr) 80px 80px 85px 85px 118px;min-width:1120px}
+  .cols-billing{grid-template-columns:135px 70px 165px minmax(170px,1fr) 100px 90px 95px 85px 120px 90px;min-width:1270px}
+  .cols-inv{grid-template-columns:130px 85px minmax(220px,1fr) 150px 95px 110px;min-width:940px}
+  .cols-rev{grid-template-columns:70px 85px minmax(240px,1fr) 150px 200px 130px;min-width:1040px}
+  .cols-access{grid-template-columns:minmax(200px,1.3fr) 150px 110px 110px minmax(120px,1fr);min-width:860px}
+  .cols-vendors{grid-template-columns:minmax(220px,1.3fr) 110px 100px minmax(200px,1fr);min-width:760px}
+  .cols-companies{grid-template-columns:minmax(210px,1.3fr) 150px minmax(190px,1fr) 90px 95px 120px;min-width:960px}
+
+  .rolecards{display:flex;flex-wrap:wrap;gap:12px}
+  .rolecards div{flex:1 1 300px;background:#fff;border:1px solid var(--line);padding:14px 18px;font-size:12.5px;line-height:1.55;color:var(--soft)}
+</style>
+</head>
+<body class="locked">
+
+<!-- ======= MOCKUP SCREEN SWITCHER (for review only — not part of the product) ======= -->
+<nav class="mock-strip" aria-label="Mockup screens">
+  <strong>7H MOCKUP</strong>
+  <a href="#login" data-s="login">01 Sign in</a>
+  <a href="#bids" data-s="bids">02 Bids</a>
+  <a href="#bid-detail" data-s="bid-detail">03 Bid detail</a>
+  <a href="#billing" data-s="billing">04 Billing</a>
+  <a href="#job-det" data-s="job-det">05 Job · Detailing</a>
+  <a href="#job-eng" data-s="job-eng">06 Job · Engineering</a>
+  <a href="#job-inv" data-s="job-inv">07 Claims &amp; invoices</a>
+  <a href="#job-co" data-s="job-co">08 Change orders</a>
+  <a href="#access" data-s="access">09 Team access</a>
+  <a href="#admin" data-s="admin">10 Admin dashboard</a>
+</nav>
+
+<!-- ============================== 01 · SIGN IN ============================== -->
+<section class="screen" id="login">
+  <div class="login">
+    <div class="left">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="plate" style="font-size:22px;padding:5px 10px">7H</div>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <div style="font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:2px">SEVEN H USA INC</div>
+          <div style="font-size:11px;color:#B9C2CA;letter-spacing:2px;text-transform:uppercase">Steel detailing excellence</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <h1 style="margin:0;font-family:var(--display);font-weight:700">Operations —<br>Bids &amp; Billing</h1>
+        <p>Every quote, PO and claim on the detailing floor — from the first drawings a fabricator sends to the last 20% released at fabrication approval.</p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="tick"><i></i><span><strong>Bids</strong> — quotes in, quotes out, accepted or not</span></div>
+          <div class="tick"><i></i><span><strong>Billing</strong> — 80/20 claims, POs to engineers, invoices</span></div>
+          <div class="tick"><i></i><span><strong>Admin</strong> — companies, members, access and rules</span></div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#B9C2CA">Internal use only · AISC / NISD aligned</div>
+    </div>
+    <div class="right">
+      <div class="logincard">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <h2 style="font-family:var(--display)">Sign in</h2>
+          <p class="sub">Invitation-only. Use your Seven H work email.</p>
+        </div>
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" type="email" placeholder="you@sevenh-inc.com">
+        </div>
+        <div class="field">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <label for="password">Password</label>
+            <a href="#login" style="font-size:12px;font-weight:500">Forgot?</a>
+          </div>
+          <input id="password" type="password" placeholder="••••••••">
+        </div>
+        <a href="#bids" class="btn" style="justify-content:center;padding:13px 16px;font-size:15px">Sign in</a>
+        <p class="footnote">Your sign-in opens only the modules assigned to you — <strong style="color:var(--ink)">Bids</strong>, <strong style="color:var(--ink)">Billing</strong>, or both. Need access? Ask an admin on the team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 02 · BIDS ============================== -->
+<section class="screen" id="bids">
+  <header class="topbar">
+    <div class="brand"><div class="plate">7H</div><div class="brand-name">OPERATIONS</div></div>
+    <nav class="modtabs"><a href="#bids" class="active">Bids</a><a href="#billing">Billing</a></nav>
+    <div class="right">
+      <button class="eyebtn" onclick="eyeClick()" aria-label="Show or hide figures">
+        <svg class="eye-when-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+        <svg class="eye-when-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span class="eye-when-locked">Show figures</span><span class="eye-when-open">Hide figures</span>
+      </button>
+      <a href="#admin">Admin</a><a href="#access">Team access</a>
+      <div class="who"><div class="avatar">JM</div><span>Johnny · Admin</span></div>
+    </div>
+  </header>
+  <main>
+    <div class="pagehead">
+      <div class="grow"><h1>Bids</h1><p class="sub">Work offered to Seven H — quote it, send it, log the decision. Figures stay hidden until unlocked with the eye icon above.</p></div>
+      <button class="btn" onclick="openModal('m-newbid')">+ Log new bid</button>
+    </div>
+    <div class="filters">
+      <label for="f-client">Client</label>
+      <select id="f-client"><option>All clients</option><option>Apex Steel Fabricators</option><option>Lonestar Metalworks</option><option>Gulf Coast Steel</option><option>Summit Erectors</option></select>
+      <label for="f-status" style="margin-left:8px">Status</label>
+      <select id="f-status"><option>All statuses</option><option>Received</option><option>Quote sent</option><option>Accepted</option><option>Not accepted</option></select>
+      <input type="search" class="search" aria-label="Search bids" placeholder="Search bid no. or project…">
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="k">In quoting</span><span class="v">1</span></div>
+      <div class="tile orange"><span class="k">Awaiting client</span><span class="v money">$26,400</span></div>
+      <div class="tile green"><span class="k">Accepted · 30 days</span><span class="v money">2 · $26,400</span></div>
+      <div class="tile grey"><span class="k">Hit rate · YTD</span><span class="v money">52%</span></div>
+    </div>
+    <div class="tablewrap">
+      <div>
+        <div class="thead cols-bids"><span>Bid no.</span><span>Client</span><span>Project</span><span>Received</span><span>Entered</span><span>Quote sent</span><span class="r">Quote</span><span>Status</span></div>
+        <div id="bid-rows">
+        <a class="trow cols-bids" href="#bid-detail"><span class="id">7H-B-2026-047</span><span style="font-weight:500">Apex Steel Fabricators</span><span class="dim">Mercy Medical parking structure</span><span class="mono dim">Nov 28</span><span class="mono dim">Nov 28</span><span class="mono dim">Dec 02</span><span class="mono r money">$18,500</span><span><span class="chip sent">Quote sent</span></span></a>
+        <a class="trow cols-bids" href="#bid-detail"><span class="id">7H-B-2026-046</span><span style="font-weight:500">Lonestar Metalworks</span><span class="dim">Dillon ISD gymnasium — misc steel</span><span class="mono dim">Nov 25</span><span class="mono dim">Nov 26</span><span class="mono dim">Dec 01</span><span class="mono r money">$9,800</span><span><span class="chip ok">Accepted</span></span></a>
+        <a class="trow cols-bids" href="#bid-detail"><span class="id">7H-B-2026-045</span><span style="font-weight:500">Gulf Coast Steel</span><span class="dim">Chevron compressor shelter</span><span class="mono dim">Nov 24</span><span class="mono dim">Nov 24</span><span class="mono dim">—</span><span class="mono r money">—</span><span><span class="chip recv">Received</span></span></a>
+        <a class="trow cols-bids" href="#bid-detail"><span class="id">7H-B-2026-044</span><span style="font-weight:500">Apex Steel Fabricators</span><span class="dim">Hilltop Church mezzanine</span><span class="mono dim">Nov 20</span><span class="mono dim">Nov 20</span><span class="mono dim">Nov 22</span><span class="mono r money">$6,200</span><span><span class="chip no">Not accepted</span></span></a>
+        <a class="trow cols-bids" href="#bid-detail"><span class="id">7H-B-2026-043</span><span style="font-weight:500">Summit Erectors</span><span class="dim">Line 4 conveyor supports</span><span class="mono dim">Nov 18</span><span class="mono late" title="Entered late — 2 days after receipt">Nov 20 ·!</span><span class="mono dim">Nov 21</span><span class="mono r money">$16,600</span><span><span class="chip ok">Accepted</span></span></a>
+        <a class="trow cols-bids" href="#bid-detail"><span class="id">7H-B-2026-042</span><span style="font-weight:500">Lonestar Metalworks</span><span class="dim">Water plant catwalks</span><span class="mono dim">Nov 14</span><span class="mono dim">Nov 14</span><span class="mono dim">Nov 17</span><span class="mono r money">$7,900</span><span><span class="chip sent">Quote sent</span></span></a>
+        </div>
+      </div>
+    </div>
+    <p class="sub"><strong style="color:var(--amber)">·!</strong> = entered later than received (late data entry is allowed — both dates are kept). An accepted bid is allotted to <a href="#billing" style="font-weight:600">Billing</a> under the same bid number.</p>
+  </main>
+</section>
+
+<!-- ============================== 03 · BID DETAIL ============================== -->
+<section class="screen" id="bid-detail">
+  <header class="topbar">
+    <div class="brand"><div class="plate">7H</div><div class="brand-name">OPERATIONS</div></div>
+    <nav class="modtabs"><a href="#bids" class="active">Bids</a><a href="#billing">Billing</a></nav>
+    <div class="right">
+      <button class="eyebtn" onclick="eyeClick()" aria-label="Show or hide figures">
+        <svg class="eye-when-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+        <svg class="eye-when-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span class="eye-when-locked">Show figures</span><span class="eye-when-open">Hide figures</span>
+      </button>
+      <a href="#admin">Admin</a><a href="#access">Team access</a>
+      <div class="who"><div class="avatar">JM</div><span>Johnny · Admin</span></div>
+    </div>
+  </header>
+  <main>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="#bids" style="font-weight:500">Bids</a> / <span class="mono">7H-B-2026-047</span></nav>
+    <div class="pagehead">
+      <div class="grow">
+        <h1 style="font-size:30px">Mercy Medical parking structure</h1>
+        <p class="sub" style="font-size:13.5px">Apex Steel Fabricators · Bid <span class="id">7H-B-2026-047</span></p>
+      </div>
+      <span class="chip sent" id="bid-chip" style="padding:5px 12px;font-size:12.5px">Quote sent — awaiting decision</span>
+    </div>
+    <div class="banner ok" id="bid-banner-ok" hidden>
+      <strong>Accepted &amp; allotted to Billing</strong>
+      <span>Job <span class="mono">7H-P-120</span> · external no. from the Apex PO · PM confirmed at allotment.</span>
+      <a href="#billing" style="margin-left:auto;font-weight:600">Open in Billing →</a>
+    </div>
+    <div class="banner no" id="bid-banner-no" hidden>
+      <strong>Marked not accepted.</strong> The bid stays in Bids history with its reason — nothing moves to Billing.
+    </div>
+    <div class="twocol">
+      <section class="card">
+        <div class="cardhead"><h2>What the client sent</h2></div>
+        <div class="kv">
+          <span class="k">Client</span><span style="font-weight:500">Apex Steel Fabricators <span class="faint" style="font-weight:400">· fabricator</span></span>
+          <span class="k">Contact</span><span>estimating@apexsteel.com</span>
+          <span class="k">Project manager</span><span style="font-weight:500">M. Reyes <span class="faint" style="font-weight:400">· assigned for this bid</span></span>
+          <span class="k">Received</span><span class="mono">Nov 28, 2026</span>
+          <span class="k">Entered</span><span class="mono">Nov 28, 2026 <span class="faint" style="font-family:var(--body);font-size:12px">· by S. Patel</span></span>
+          <span class="k">Quote due</span><span class="mono">Dec 09, 2026</span>
+          <span class="k">Scope</span><span style="display:flex;flex-wrap:wrap;gap:6px"><span class="scopechip">Structural</span><span class="scopechip">Misc</span><span class="scopechip">Connection design</span></span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span class="lbl">Design &amp; drawings received</span>
+          <a href="#bid-detail" class="filerow"><span>S-sheets Rev B — 42 sheets.pdf</span><span class="faint" style="font-size:12px">18.4 MB</span></a>
+          <a href="#bid-detail" class="filerow"><span>A-sheets Rev 1 — 18 sheets.pdf</span><span class="faint" style="font-size:12px">9.1 MB</span></a>
+          <a href="#bid-detail" class="filerow"><span>Spec 051200 — structural steel.pdf</span><span class="faint" style="font-size:12px">1.2 MB</span></a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span class="lbl">Timeline</span>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="tl"><span class="dot"></span><span class="d">Nov 28</span><span>Drawings received, bid number assigned</span></div>
+            <div class="tl"><span class="dot"></span><span class="d">Dec 02</span><span>Quote sent to Apex by S. Patel</span></div>
+            <div class="tl"><span class="dot now"></span><span class="d">Now</span><span id="bid-tl-now">Awaiting Apex decision</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="card" style="border-top:3px solid var(--steel)">
+        <div class="cardhead"><h2>Our quote</h2><span class="sub" style="font-size:12.5px">Sent <span class="mono" style="font-size:12px">Dec 02</span></span></div>
+        <div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--hairline);font-size:13.5px">
+            <span><strong style="font-weight:600">Detailing</strong> — structural &amp; misc <span class="faint">(est. 62 sheets, in-house)</span></span><span class="mono money">$14,300</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--hairline);font-size:13.5px">
+            <span><strong style="font-weight:600">Engineering</strong> — connection design <span class="faint">(outsourced — 3 engineer quotes in, one accepted at award)</span></span><span class="mono money">$4,200</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:14.5px;font-weight:600">
+            <span>Quote total</span><span class="mono money" style="font-size:14px">$18,500</span>
+          </div>
+        </div>
+        <div class="note">Claim plan if accepted: <strong>Detailing</strong> claims 80% at design issue + 20% at fabrication approval. <strong>Engineering</strong> claims 100% on delivery. Engineer pricing comes from the quotes compared on the job's <a href="#job-eng" style="font-weight:600">Engineering tab</a>.</div>
+        <div id="bid-actions" style="display:flex;flex-direction:column;gap:10px">
+          <span class="lbl">Log the client's decision</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button class="btn ok" style="flex:1 1 150px;justify-content:center;padding:12px 16px" onclick="bidDecide('accepted')">Accepted — allot to Billing</button>
+            <button class="btn no" style="flex:1 1 150px;justify-content:center;padding:12px 16px" onclick="bidDecide('declined')">Not accepted</button>
+          </div>
+          <p class="sub" style="font-size:12px">Accepting asks for allotted date, project manager, and internal + external project numbers.</p>
+        </div>
+        <button id="bid-undo" class="btn ghost" style="align-self:flex-start;padding:8px 14px;font-size:12.5px;border-color:#B9C2CA;color:var(--soft)" onclick="bidDecide('pending')" hidden>Undo decision</button>
+      </section>
+    </div>
+  </main>
+</section>
+
+<!-- ============================== 04 · BILLING ============================== -->
+<section class="screen" id="billing">
+  <header class="topbar">
+    <div class="brand"><div class="plate">7H</div><div class="brand-name">OPERATIONS</div></div>
+    <nav class="modtabs"><a href="#bids">Bids</a><a href="#billing" class="active">Billing</a></nav>
+    <div class="right">
+      <button class="eyebtn" onclick="eyeClick()" aria-label="Show or hide figures">
+        <svg class="eye-when-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+        <svg class="eye-when-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span class="eye-when-locked">Show figures</span><span class="eye-when-open">Hide figures</span>
+      </button>
+      <a href="#admin">Admin</a><a href="#access">Team access</a>
+      <div class="who"><div class="avatar">JM</div><span>Johnny · Admin</span></div>
+    </div>
+  </header>
+  <main>
+    <div class="pagehead">
+      <div class="grow"><h1>Billing</h1><p class="sub">Accepted bids become jobs here — claims, POs and invoices live on each job.</p></div>
+      <div class="filters" style="gap:12px">
+        <label for="f-pm">Project manager</label>
+        <select id="f-pm"><option>All PMs</option><option>M. Reyes</option><option>A. Kulkarni</option></select>
+        <label for="f-job">Status</label>
+        <select id="f-job"><option>Active</option><option>Fully claimed</option><option>Closed</option></select>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="k">Active jobs</span><span class="v">4</span></div>
+      <div class="tile green"><span class="k">Claimed to date</span><span class="v money">$44,780</span></div>
+      <div class="tile orange"><span class="k">Pending claims</span><span class="v money">$14,520</span></div>
+      <div class="tile red"><span class="k">Invoices unpaid &gt; 30d</span><span class="v money">1 · $4,480</span></div>
+    </div>
+    <div class="tablewrap">
+      <div>
+        <div class="thead cols-billing"><span>Bid no.</span><span>Allotted</span><span>Client</span><span>Project</span><span>PM</span><span>Internal no.</span><span>External no.</span><span class="r">Value</span><span>Claimed</span><span class="r">Pending</span></div>
+        <a class="trow cols-billing" href="#job-det"><span class="id">7H-B-2026-046</span><span class="mono dim">Dec 03</span><span style="font-weight:500">Lonestar Metalworks</span><span class="dim">Dillon ISD gymnasium — misc steel</span><span>M. Reyes</span><span class="mono">7H-P-119</span><span class="mono">LSM-4482</span><span class="mono r money">$9,800</span><span style="display:flex;align-items:center;gap:8px"><span class="minibar"><i style="width:0%;background:#B9C2CA"></i></span><span class="mono money" style="font-size:11.5px;color:var(--soft)">0%</span></span><span class="mono r money" style="color:var(--amber)">$9,800</span></a>
+        <a class="trow cols-billing" href="#job-det"><span class="id">7H-B-2026-043</span><span class="mono dim">Nov 22</span><span style="font-weight:500">Summit Erectors</span><span class="dim">Line 4 conveyor supports</span><span>A. Kulkarni</span><span class="mono">7H-P-117</span><span class="mono">SE-2026-77</span><span class="mono r money">$16,600</span><span style="display:flex;align-items:center;gap:8px"><span class="minibar"><i style="width:85%"></i></span><span class="mono money" style="font-size:11.5px;color:var(--soft)">85%</span></span><span class="mono r money" style="color:var(--amber)">$2,480</span></a>
+        <a class="trow cols-billing" href="#job-det"><span class="id">7H-B-2026-038</span><span class="mono dim">Oct 30</span><span style="font-weight:500">Gulf Coast Steel</span><span class="dim">Pipe rack T-12</span><span>A. Kulkarni</span><span class="mono">7H-P-114</span><span class="mono">GCS-7718</span><span class="mono r money">$11,200</span><span style="display:flex;align-items:center;gap:8px"><span class="minibar"><i style="width:80%"></i></span><span class="mono money" style="font-size:11.5px;color:var(--soft)">80%</span></span><span class="mono r money" style="color:var(--amber)">$2,240</span></a>
+        <a class="trow cols-billing" href="#job-det"><span class="id">7H-B-2026-041</span><span class="mono dim">Nov 12</span><span style="font-weight:500">Apex Steel Fabricators</span><span class="dim">Warehouse B expansion</span><span>M. Reyes</span><span class="mono">7H-P-116</span><span class="mono">APX-9031</span><span class="mono r money">$21,700</span><span style="display:flex;align-items:center;gap:8px"><span class="minibar"><i style="width:100%;background:var(--green)"></i></span><span class="mono money" style="font-size:11.5px;color:var(--soft)">100%</span></span><span class="mono r money faint">$0</span></a>
+      </div>
+    </div>
+    <p class="sub">Open a job for its sub-tabs — <strong style="color:var(--ink)">Detailing</strong>, <strong style="color:var(--ink)">Engineering</strong>, <strong style="color:var(--ink)">Claims &amp; invoices</strong>, <strong style="color:var(--ink)">Change orders</strong>. Pending = what the claim rules haven't released yet.</p>
+  </main>
+</section>
+
+<!-- ============================== 05 · JOB — DETAILING ============================== -->
+<section class="screen" id="job-det">
+  <header class="topbar">
+    <div class="brand"><div class="plate">7H</div><div class="brand-name">OPERATIONS</div></div>
+    <nav class="modtabs"><a href="#bids">Bids</a><a href="#billing" class="active">Billing</a></nav>
+    <div class="right">
+      <button class="eyebtn" onclick="eyeClick()" aria-label="Show or hide figures">
+        <svg class="eye-when-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+        <svg class="eye-when-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span class="eye-when-locked">Show figures</span><span class="eye-when-open">Hide figures</span>
+      </button>
+      <a href="#admin">Admin</a><a href="#access">Team access</a>
+      <div class="who"><div class="avatar">JM</div><span>Johnny · Admin</span></div>
+    </div>
+  </header>
+  <section class="jobband">
+    <div style="display:flex;flex-direction:column;gap:6px;margin-right:auto">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="#billing" style="font-weight:500">Billing</a> / <span class="mono" style="font-size:12px">7H-P-117</span></nav>
+      <h1 style="font-size:28px">Line 4 conveyor supports</h1>
+      <p class="sub">Summit Erectors · allotted from bid <span class="mono-lt">7H-B-2026-043</span></p>
+    </div>
+    <div class="meta">
+      <div><span class="k">Allotted</span><span class="mono-lt" style="font-size:12.5px">Nov 22, 2026</span></div>
+      <div><span class="k">Project manager</span><span>A. Kulkarni</span></div>
+      <div><span class="k">Job value</span><span class="mono-lt money" style="font-size:12.5px">$16,600</span></div>
+      <div><span class="k">Internal no.</span><span class="mono-lt" style="font-size:12.5px">7H-P-117</span></div>
+      <div><span class="k">External no.</span><span class="mono-lt" style="font-size:12.5px">SE-2026-77</span></div>
+      <div><span class="k">Status</span><span style="color:#FFD9A8;font-weight:500">Rev 1 in detailing</span></div>
+    </div>
+  </section>
+  <nav class="subtabs"><a href="#job-det" class="active">Detailing</a><a href="#job-eng">Engineering</a><a href="#job-inv">Claims &amp; invoices</a><a href="#job-co">Change orders</a></nav>
+  <main style="padding-top:24px">
+    <div class="banner warn">
+      <span><strong>CO-01 change (Dec 04)</strong> re-opened detailing — the 20% fabrication claim stays locked until the re-issue is approved. <a href="#job-co" style="font-weight:600">See Change orders →</a></span>
+    </div>
+    <div class="twocol">
+      <section class="card">
+        <div class="cardhead"><h2>Detailing — in-house</h2><span class="chip sent">Rev 1 in detailing</span></div>
+        <div class="kv">
+          <span class="k">Team</span><span style="font-weight:500">Structural unit S2 · 4 detailers</span>
+          <span class="k">Design value</span><span class="mono money">$12,400</span>
+          <span class="k">Design issued</span><span class="mono">Nov 30 (Rev 0 IFA) · approved Dec 02</span>
+          <span class="k">Fab approval</span><span style="color:var(--amber);font-weight:500">Pending — waiting on Rev 1 re-issue</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span class="lbl">Claim basis — our side · 80 / 20</span>
+          <div class="claimbar"><div class="p80">80% · DESIGN — CLAIMED</div><div class="p20">20%</div></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--soft);flex-wrap:wrap">
+            <span class="money">$9,920 claimed at design issue (<a href="#job-inv" class="mono" style="font-weight:500;font-size:12px">INV-2026-089</a>)</span>
+            <span class="money" style="color:var(--amber);font-weight:500">$2,480 locked until fabrication approval</span>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="cardhead"><h2>Drawing progress</h2><span class="chip grey">Rev 1 · 9 of 54 sheets re-touched</span></div>
+        <div class="kv">
+          <span class="k">Sheets issued</span><span class="mono">54 (Rev 0) · 9 in rework (Rev 1)</span>
+          <span class="k">Checker</span><span>QA/QC unit · independent check before release</span>
+          <span class="k">Next issue</span><span class="mono">Dec 10, 2026 (Rev 1 re-issue target)</span>
+          <span class="k">Deliverables</span><span>E-sheets, gather sheets, KSS + 3D PDF export</span>
+        </div>
+        <div class="note">Fabrication approval on the re-issue releases the final 20% automatically as a draft claim in <a href="#job-inv" style="font-weight:600">Claims &amp; invoices</a>.</div>
+      </section>
+    </div>
+    <section class="moneyband">
+      <h2>Money on this job</h2>
+      <div><span class="k">Billable</span><span class="v money">$16,600</span></div>
+      <div><span class="k">Claimed</span><span class="v money" style="color:#9CCDB2">$14,120</span></div>
+      <div><span class="k">Pending</span><span class="v money" style="color:#FFD9A8">$2,480</span></div>
+      <div><span class="k">Outgoing PO cost</span><span class="v money">$4,200 · paid</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ============================== 06 · JOB — ENGINEERING ============================== -->
+<section class="screen" id="job-eng">
+  <header class="topbar">
+    <div class="brand"><div class="plate">7H</div><div class="brand-name">OPERATIONS</div></div>
+    <nav class="modtabs"><a href="#bids">Bids</a><a href="#billing" class="active">Billing</a></nav>
+    <div class="right">
+      <button class="eyebtn" onclick="eyeClick()" aria-label="Show or hide figures">
+        <svg class="eye-when-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+        <svg class="eye-when-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span class="eye-when-locked">Show figures</span><span class="eye-when-open">Hide figures</span>
+      </button>
+      <a href="#admin">Admin</a><a href="#access">Team access</a>
+      <div class="who"><div class="avatar">JM</div><span>Johnny · Admin</span></div>
+    </div>
+  </header>
+  <section class="jobband">
+    <div style="display:flex;flex-direction:column;gap:4px;margin-right:auto">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="#billing" style="font-weight:500">Billing</a> / <span class="mono" style="font-size:12px">7H-P-117</span></nav>
+      <h1 style="font-size:26px">Line 4 conveyor supports</h1>
+      <p class="sub">Summit Erectors · bid <span class="mono-lt">7H-B-2026-043</span> · external <span class="mono-lt">SE-2026-77</span> · PM A. Kulkarni</p>
+    </div>
+  </section>
+  <nav class="subtabs"><a href="#job-det">Detailing</a><a href="#job-eng" class="active">Engineering</a><a href="#job-inv">Claims &amp; invoices</a><a href="#job-co">Change orders</a></nav>
+  <main style="padding-top:24px">
+    <div class="pagehead">
+      <div class="grow"><h2 style="font-size:20px">Engineer quotes — connection design</h2><p class="sub">The RFQ went to 3 engineers. Accept one — the PO is raised to the accepted engineer only. Try the buttons.</p></div>
+      <button class="btn ghost sm" onclick="alert('Mockup: this would send the RFQ package to another engineering vendor from the Admin company list.')">+ Send RFQ to another engineer</button>
+    </div>
+    <div class="tablewrap">
+      <div>
+        <div class="thead cols-vendors"><span>Engineer</span><span class="r">Quoted</span><span>Lead time</span><span>Decision</span></div>
+        <div id="vendor-rows"></div>
+      </div>
+    </div>
+    <div class="twocol">
+      <section class="card">
+        <div class="cardhead"><h2>PO to the accepted engineer</h2><span class="chip ok">Delivered</span></div>
+        <div class="kv">
+          <span class="k">Engineer</span><span style="font-weight:500" id="po-vendor">Calc &amp; Weld Engineering PLLC</span>
+          <span class="k">Scope</span><span>Connection design + stamped calc package</span>
+          <span class="k">PO number</span><span class="id">7H-PO-2214</span>
+          <span class="k">PO sent</span><span class="mono">Nov 24, 2026</span>
+          <span class="k">PO amount</span><span class="mono money" id="po-amount">$4,200</span>
+          <span class="k">Delivered</span><span class="mono">Dec 01, 2026</span>
+        </div>
+      </section>
+      <section class="card">
+        <div class="cardhead"><h2>Claim basis — engineer side</h2></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="claimbar"><div class="full">100% CLAIMABLE ON DELIVERY</div></div>
+          <p class="sub" style="font-size:12.5px;color:var(--soft)">Delivered Dec 01 → claimed in full on <a href="#job-inv" class="mono" style="font-weight:500;font-size:12px">INV-2026-090</a>. No holdback on outsourced engineering — the 80/20 rule applies only to our in-house <a href="#job-det" style="font-weight:600">Detailing</a>.</p>
+        </div>
+        <div class="note">If a change order moves connections, a revision PO (e.g. <span class="mono" style="font-size:12px">7H-PO-2214-R1</span>) goes to the same engineer from the <a href="#job-co" style="font-weight:600">Change orders</a> tab.</div>
+      </section>
+    </div>
+  </main>
+</section>
+
+<!-- ============================== 07 · JOB — CLAIMS & INVOICES ============================== -->
+<section class="screen" id="job-inv">
+  <header class="topbar">
+    <div class="brand"><div class="plate">7H</div><div class="brand-name">OPERATIONS</div></div>
+    <nav class="modtabs"><a href="#bids">Bids</a><a href="#billing" class="active">Billing</a></nav>
+    <div class="right">
+      <button class="eyebtn" onclick="eyeClick()" aria-label="Show or hide figures">
+        <svg class="eye-when-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+        <svg class="eye-when-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span class="eye-when-locked">Show figures</span><span class="eye-when-open">Hide figures</span>
+      </button>
+      <a href="#admin">Admin</a><a href="#access">Team access</a>
+      <div class="who"><div class="avatar">JM</div><span>Johnny · Admin</span></div>
+    </div>
+  </header>
+  <section class="jobband">
+    <div style="display:flex;flex-direction:column;gap:4px;margin-right:auto">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="#billing" style="font-weight:500">Billing</a> / <span class="mono" style="font-size:12px">7H-P-117</span></nav>
+      <h1 style="font-size:26px">Line 4 conveyor supports</h1>
+      <p class="sub">Summit Erectors · bid <span class="mono-lt">7H-B-2026-043</span> · external <span class="mono-lt">SE-2026-77</span> · PM A. Kulkarni</p>
+    </div>
+  </section>
+  <nav class="subtabs"><a href="#job-det">Detailing</a><a href="#job-eng">Engineering</a><a href="#job-inv" class="active">Claims &amp; invoices</a><a href="#job-co">Change orders</a></nav>
+  <main style="padding-top:24px">
+    <div class="tiles">
+      <div class="tile"><span class="k">Billable</span><span class="v money">$16,600</span></div>
+      <div class="tile green"><span class="k">Claimed</span><span class="v money">$14,120</span></div>
+      <div class="tile orange"><span class="k">Pending</span><span class="v money">$2,480</span></div>
+      <div class="tile grey"><span class="k">Received</span><span class="v money">$9,920</span></div>
+    </div>
+    <div class="pagehead">
+      <h2 style="margin-right:auto">Claims to client</h2>
+      <span class="btn disabled">Raise next claim — unlocks at fabrication approval</span>
+    </div>
+    <div class="tablewrap">
+      <div>
+        <div class="thead cols-inv"><span>Invoice</span><span>Date</span><span>Milestone</span><span>Basis</span><span class="r">Amount</span><span>Status</span></div>
+        <div class="trow cols-inv"><span class="id">INV-2026-089</span><span class="mono dim">Dec 02</span><span>Detailing — design issue</span><span class="mono faint money" style="font-size:12px">80% of $12,400</span><span class="mono r money">$9,920</span><span><span class="chip ok">Paid</span></span></div>
+        <div class="trow cols-inv"><span class="id">INV-2026-090</span><span class="mono dim">Dec 03</span><span>Engineering — delivered</span><span class="mono faint money" style="font-size:12px">100% of $4,200</span><span class="mono r money">$4,200</span><span><span class="chip recv">Sent</span></span></div>
+        <div class="trow cols-inv" style="opacity:.65"><span class="mono">—</span><span class="mono dim">—</span><span>Detailing — fabrication approval</span><span class="mono faint money" style="font-size:12px">20% of $12,400</span><span class="mono r money">$2,480</span><span><span class="chip sent">Locked</span></span></div>
+      </div>
+    </div>
+    <h2 style="margin-top:8px">POs we sent out</h2>
+    <div class="tablewrap">
+      <div>
+        <div class="thead cols-inv"><span>PO number</span><span>Sent</span><span>To</span><span>Scope</span><span class="r">Amount</span><span>Status</span></div>
+        <div class="trow cols-inv" style="border-bottom:none"><span class="id">7H-PO-2214</span><span class="mono dim">Nov 24</span><span>Calc &amp; Weld Engineering PLLC</span><span class="mono faint" style="font-size:12px">Connection design</span><span class="mono r money">$4,200</span><span><span class="chip ok">Paid Nov 28</span></span></div>
+      </div>
+    </div>
+    <p class="sub">Every claim references the client's external number <span class="mono" style="font-size:12px">SE-2026-77</span>. The locked 20% raises itself as a draft the moment fabrication approval is recorded.</p>
+  </main>
+</section>
+
+<!-- ============================== 08 · JOB — CHANGE ORDERS ============================== -->
+<section class="screen" id="job-co">
+  <header class="topbar">
+    <div class="brand"><div class="plate">7H</div><div class="brand-name">OPERATIONS</div></div>
+    <nav class="modtabs"><a href="#bids">Bids</a><a href="#billing" class="active">Billing</a></nav>
+    <div class="right">
+      <button class="eyebtn" onclick="eyeClick()" aria-label="Show or hide figures">
+        <svg class="eye-when-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+        <svg class="eye-when-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span class="eye-when-locked">Show figures</span><span class="eye-when-open">Hide figures</span>
+      </button>
+      <a href="#admin">Admin</a><a href="#access">Team access</a>
+      <div class="who"><div class="avatar">JM</div><span>Johnny · Admin</span></div>
+    </div>
+  </header>
+  <section class="jobband">
+    <div style="display:flex;flex-direction:column;gap:4px;margin-right:auto">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="#billing" style="font-weight:500">Billing</a> / <span class="mono" style="font-size:12px">7H-P-117</span></nav>
+      <h1 style="font-size:26px">Line 4 conveyor supports</h1>
+      <p class="sub">Summit Erectors · bid <span class="mono-lt">7H-B-2026-043</span> · external <span class="mono-lt">SE-2026-77</span> · PM A. Kulkarni</p>
+    </div>
+  </section>
+  <nav class="subtabs"><a href="#job-det">Detailing</a><a href="#job-eng">Engineering</a><a href="#job-inv">Claims &amp; invoices</a><a href="#job-co" class="active">Change orders</a></nav>
+  <main style="padding-top:24px">
+    <div class="banner warn" style="display:block;line-height:1.55">
+      <strong>How change orders hit the money:</strong> a change before fabrication approval sends the job back to detailing — the 20% stays locked until the re-issued design is approved. The change order's added scope joins the job value once the client approves it.
+    </div>
+    <div class="pagehead">
+      <h2 style="margin-right:auto">Change orders on this job</h2>
+      <button class="btn" style="font-size:13.5px;padding:9px 16px" onclick="openModal('m-co')">+ Log change order</button>
+    </div>
+    <div class="twocol" id="co-list">
+      <section class="card" style="border-top:3px solid var(--orange);gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <h3 style="margin:0;font-size:15px;font-weight:600"><span class="id" style="font-size:13px">CO-01</span> · Grid 4 relocation</h3>
+          <span class="chip sent">Sent for approval</span>
+        </div>
+        <div class="kv" style="grid-template-columns:150px minmax(0,1fr)">
+          <span class="k">Raised</span><span class="mono">Dec 05, 2026</span>
+          <span class="k">Change</span><span>Grid 4 moved 150 mm — 12 connections re-checked, 9 sheets re-touched</span>
+          <span class="k">Raised by</span><span>Client (Summit) · Rev 1 drawings</span>
+          <span class="k">Added detailing</span><span>14 hrs</span>
+          <span class="k">Added value</span><span class="mono money">+$1,540</span>
+          <span class="k">Engineering re-check</span><span>PO <span class="id">7H-PO-2214-R1</span> · <span class="mono money">+$380</span> · draft</span>
+        </div>
+        <p class="sub" style="font-size:12.5px;border-top:1px solid var(--hairline);padding-top:12px">On client approval, job value becomes <span class="mono money" style="font-weight:600;color:var(--ink);font-size:12px">$18,140</span> and the added scope claims with the next invoice. The 20% stays locked until the Rev 1 re-issue is approved.</p>
+      </section>
+    </div>
+    <div class="tablewrap">
+      <div>
+        <div class="thead cols-rev"><span>Rev</span><span>Date</span><span>What changed</span><span>Raised by</span><span>Effect on claims</span><span>Status</span></div>
+        <div class="trow cols-rev"><span class="mono" style="font-weight:600">Rev 1</span><span class="mono dim">Dec 04</span><span>Grid 4 moved 150 mm — CO-01 raised</span><span class="dim">Client (Summit)</span><span style="font-size:12.5px;color:var(--amber)">20% locked until re-approval</span><span><span class="chip sent">In detailing</span></span></div>
+        <div class="trow cols-rev"><span class="mono" style="font-weight:600">Rev 0</span><span class="mono dim">Nov 26</span><span>First issue for approval (IFA) — full package, 54 sheets</span><span class="dim">—</span><span style="font-size:12.5px;color:var(--green)">Opened the 80% design claim</span><span><span class="chip ok">Approved Dec 02</span></span></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ============================== 09 · TEAM ACCESS ============================== -->
+<section class="screen" id="access">
+  <header class="topbar">
+    <div class="brand"><div class="plate">7H</div><div class="brand-name">OPERATIONS</div></div>
+    <nav class="modtabs"><a href="#bids">Bids</a><a href="#billing">Billing</a></nav>
+    <div class="right">
+      <a href="#admin">Admin</a><a href="#access" class="active">Team access</a>
+      <div class="who"><div class="avatar">JM</div><span>Johnny · Admin</span></div>
+    </div>
+  </header>
+  <main style="max-width:1200px">
+    <div class="pagehead">
+      <div class="grow"><h1>Team access</h1><p class="sub">Only invited members can sign in — and each member sees only the modules granted here. Try the chips.</p></div>
+      <button class="btn" onclick="openModal('m-invite')">+ Invite member</button>
+    </div>
+    <div class="tablewrap">
+      <div>
+        <div class="thead cols-access"><span>Member</span><span>Role</span><span>Bids</span><span>Billing</span><span>Can see</span></div>
+        <div class="trow cols-access" style="background:#F7F9FA">
+          <span style="display:flex;flex-direction:column;gap:1px"><span style="font-weight:600">Johnny M</span><span class="faint" style="font-size:12px">johnny@sevenh-inc.com</span></span>
+          <span><span class="chip dark">Admin</span></span>
+          <span class="faint" style="font-size:12.5px">Always on</span>
+          <span class="faint" style="font-size:12.5px">Always on</span>
+          <span class="dim" style="font-size:12.5px">Everything + Admin</span>
+        </div>
+        <div id="member-rows"></div>
+      </div>
+    </div>
+    <div class="rolecards">
+      <div><strong style="color:var(--ink)">Estimators</strong> live in Bids — they log incoming work, build quotes and record decisions. They never see job money.</div>
+      <div><strong style="color:var(--ink)">PMs &amp; accounts</strong> live in Billing — claims, POs, invoices and change orders on allotted jobs.</div>
+      <div><strong style="color:var(--ink)">No module, no sign-in.</strong> A member with both chips off is effectively suspended — they get a clear message at login.</div>
+    </div>
+  </main>
+</section>
+
+<!-- ============================== 10 · ADMIN DASHBOARD ============================== -->
+<section class="screen" id="admin">
+  <header class="topbar">
+    <div class="brand"><div class="plate">7H</div><div class="brand-name">OPERATIONS</div></div>
+    <nav class="modtabs"><a href="#bids">Bids</a><a href="#billing">Billing</a></nav>
+    <div class="right">
+      <button class="eyebtn" onclick="eyeClick()" aria-label="Show or hide figures">
+        <svg class="eye-when-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+        <svg class="eye-when-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span class="eye-when-locked">Show figures</span><span class="eye-when-open">Hide figures</span>
+      </button>
+      <a href="#admin" class="active">Admin</a><a href="#access">Team access</a>
+      <div class="who"><div class="avatar">JM</div><span>Johnny · Admin</span></div>
+    </div>
+  </header>
+  <main>
+    <div class="pagehead">
+      <div class="grow"><h1>Admin dashboard</h1><p class="sub">Management view — companies, members, numbering and claim rules all live here. Admin-only.</p></div>
+      <a href="#access" class="btn ghost">Team access →</a>
+      <button class="btn" onclick="openModal('m-company')">+ Add company</button>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="k">Client companies</span><span class="v" id="t-companies">5</span></div>
+      <div class="tile grey"><span class="k">Team members</span><span class="v" id="t-members">6</span></div>
+      <div class="tile"><span class="k">Open bids</span><span class="v">3</span></div>
+      <div class="tile orange"><span class="k">Pending claims</span><span class="v money">$14,520</span></div>
+    </div>
+    <h2>Companies <span class="faint" style="font-family:var(--body);font-weight:400;font-size:13px">— this list feeds the Client dropdown in Bids and the engineer RFQ list</span></h2>
+    <div class="tablewrap">
+      <div>
+        <div class="thead cols-companies"><span>Company</span><span>Type</span><span>Contact</span><span class="r">Open bids</span><span class="r">Active jobs</span><span>Status</span></div>
+        <div id="company-rows"></div>
+      </div>
+    </div>
+    <div class="twocol">
+      <section class="card">
+        <div class="cardhead"><h2>Claim rules</h2><span class="chip grey">Applies to new jobs</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:center;font-size:13.5px">
+          <span>In-house detailing — claim at design issue</span>
+          <span style="display:flex;align-items:center;gap:6px"><input type="number" value="80" style="width:64px;text-align:right" aria-label="Design claim percent"><span class="mono">%</span></span>
+          <span>In-house detailing — claim at fabrication approval</span>
+          <span style="display:flex;align-items:center;gap:6px"><input type="number" value="20" style="width:64px;text-align:right" aria-label="Fabrication claim percent"><span class="mono">%</span></span>
+          <span>Outsourced engineering — claim on delivery</span>
+          <span style="display:flex;align-items:center;gap:6px"><input type="number" value="100" style="width:64px;text-align:right" aria-label="Engineering claim percent"><span class="mono">%</span></span>
+        </div>
+        <div class="note">A change order before fabrication approval always re-locks the final portion until the re-issue is approved. Running jobs keep the rules they started with.</div>
+        <button class="btn sm" style="align-self:flex-start" onclick="alert('Mockup: rules saved for new jobs.')">Save rules</button>
+      </section>
+      <section class="card">
+        <div class="cardhead"><h2>Numbering &amp; defaults</h2></div>
+        <div class="kv" style="grid-template-columns:160px minmax(0,1fr)">
+          <span class="k">Bid numbers</span><span class="mono">7H-B-YYYY-### · next: 7H-B-2026-048</span>
+          <span class="k">Internal job numbers</span><span class="mono">7H-P-### · next: 7H-P-121</span>
+          <span class="k">PO numbers</span><span class="mono">7H-PO-#### · next: 7H-PO-2215</span>
+          <span class="k">Figures password</span><span>Required to reveal prices anywhere in the app (the eye icon) · set per member</span>
+          <span class="k">Late entry</span><span>Allowed — received date and entry date are both stored and shown</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span class="lbl">Recent activity</span>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--soft)">
+            <span><span class="mono faint" style="font-size:11.5px">Dec 05</span> · CO-01 raised on 7H-P-117 by A. Kulkarni</span>
+            <span><span class="mono faint" style="font-size:11.5px">Dec 03</span> · Bid 7H-B-2026-046 accepted → allotted as 7H-P-119</span>
+            <span><span class="mono faint" style="font-size:11.5px">Dec 02</span> · INV-2026-089 paid by Summit Erectors</span>
+            <span><span class="mono faint" style="font-size:11.5px">Nov 28</span> · Bid 7H-B-2026-047 logged by S. Patel</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</section>
+
+<!-- ============================== MODALS ============================== -->
+
+<!-- password gate for figures -->
+<div class="modal" id="m-pass" hidden>
+  <div class="mbox" style="max-width:400px">
+    <h2>Show figures</h2>
+    <p class="sub">Prices and totals are hidden. Enter your figures password to reveal them on every page.</p>
+    <div class="field">
+      <label for="pass-input">Figures password</label>
+      <input id="pass-input" type="password" placeholder="••••••">
+      <span class="hint">For this mockup the password is <strong>7h2026</strong>.</span>
+    </div>
+    <p class="err" id="pass-err" hidden>Wrong password — figures stay hidden.</p>
+    <div class="mfoot">
+      <button class="btn ghost" onclick="closeModal('m-pass')">Cancel</button>
+      <button class="btn" onclick="tryUnlock()">Unlock figures</button>
+    </div>
+  </div>
+</div>
+
+<!-- log new bid -->
+<div class="modal" id="m-newbid" hidden>
+  <div class="mbox">
+    <h2>Log new bid</h2>
+    <p class="sub">Bid number <span class="id" id="nb-number">7H-B-2026-048</span> will be assigned on save.</p>
+    <div class="field">
+      <label for="nb-client">Client (the company giving us work)</label>
+      <select id="nb-client">
+        <option>Apex Steel Fabricators</option>
+        <option>Lonestar Metalworks</option>
+        <option>Gulf Coast Steel</option>
+        <option>Summit Erectors</option>
+      </select>
+      <span class="hint">Company missing? Add it on the Admin dashboard first.</span>
+    </div>
+    <div class="field">
+      <label for="nb-project">Project name</label>
+      <input id="nb-project" type="text" placeholder="e.g. Northside warehouse — misc steel">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="nb-received">Received date</label>
+        <input id="nb-received" type="date">
+      </div>
+      <div class="field">
+        <label for="nb-entered">Data entry date</label>
+        <input id="nb-entered" type="date">
+        <span class="hint">Late entry is fine — both dates are kept.</span>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="nb-due">Quote due</label>
+        <input id="nb-due" type="date">
+      </div>
+      <div class="field">
+        <label for="nb-pm">Project manager</label>
+        <select id="nb-pm"><option>M. Reyes</option><option>A. Kulkarni</option></select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Scope</label>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px">
+        <label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--ink)"><input type="checkbox" checked style="width:auto;padding:0"> Structural</label>
+        <label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--ink)"><input type="checkbox" style="width:auto;padding:0"> Misc</label>
+        <label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--ink)"><input type="checkbox" style="width:auto;padding:0"> Connection design</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Drawings</label>
+      <div class="note" style="text-align:center;border-style:dashed">Drop PDF / DWG files here, or browse — stored against the bid number.</div>
+    </div>
+    <div class="mfoot">
+      <button class="btn ghost" onclick="closeModal('m-newbid')">Cancel</button>
+      <button class="btn" onclick="saveBid()">Save bid</button>
+    </div>
+  </div>
+</div>
+
+<!-- log change order -->
+<div class="modal" id="m-co" hidden>
+  <div class="mbox">
+    <h2>Log change order</h2>
+    <p class="sub">Number <span class="id" id="co-number">CO-02</span> on job <span class="mono">7H-P-117</span> — saved as draft until sent for client approval.</p>
+    <div class="row2">
+      <div class="field">
+        <label for="co-rev">Linked revision</label>
+        <select id="co-rev"><option>New revision (auto: Rev 2)</option><option>Rev 1 — Dec 04</option><option>Rev 0 — Nov 26</option></select>
+      </div>
+      <div class="field">
+        <label for="co-date">Date</label>
+        <input id="co-date" type="date">
+      </div>
+    </div>
+    <div class="field">
+      <label for="co-desc">What changed</label>
+      <textarea id="co-desc" rows="3" placeholder="e.g. Client added 2 ladder cages at line 4 east — 6 new sheets"></textarea>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="co-by">Raised by</label>
+        <select id="co-by"><option>Client</option><option>Seven H (our side)</option><option>Engineer</option></select>
+      </div>
+      <div class="field">
+        <label for="co-hrs">Added detailing hours</label>
+        <input id="co-hrs" type="number" placeholder="0">
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="co-value">Added value ($)</label>
+        <input id="co-value" type="number" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="co-eng">Engineering re-check ($, if connections moved)</label>
+        <input id="co-eng" type="number" placeholder="0">
+        <span class="hint">Raises a revision PO to the accepted engineer.</span>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="btn ghost" onclick="closeModal('m-co')">Cancel</button>
+      <button class="btn" onclick="saveCO()">Save change order</button>
+    </div>
+  </div>
+</div>
+
+<!-- invite member -->
+<div class="modal" id="m-invite" hidden>
+  <div class="mbox">
+    <h2>Invite member</h2>
+    <p class="sub">They get an email invite — their sign-in opens only the modules you tick here.</p>
+    <div class="field">
+      <label for="iv-name">Full name</label>
+      <input id="iv-name" type="text" placeholder="e.g. K. Sharma">
+    </div>
+    <div class="field">
+      <label for="iv-email">Work email</label>
+      <input id="iv-email" type="email" placeholder="name@sevenh-inc.com">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="iv-role">Role</label>
+        <select id="iv-role"><option>Estimator</option><option>Project manager</option><option>Accounts</option><option>Admin</option></select>
+      </div>
+      <div class="field">
+        <label>Modules</label>
+        <div style="display:flex;gap:14px;align-items:center;min-height:37px">
+          <label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--ink)"><input id="iv-bids" type="checkbox" checked style="width:auto;padding:0"> Bids</label>
+          <label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--ink)"><input id="iv-billing" type="checkbox" style="width:auto;padding:0"> Billing</label>
+        </div>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="btn ghost" onclick="closeModal('m-invite')">Cancel</button>
+      <button class="btn" onclick="sendInvite()">Send invite</button>
+    </div>
+  </div>
+</div>
+
+<!-- add company -->
+<div class="modal" id="m-company" hidden>
+  <div class="mbox">
+    <h2>Add company</h2>
+    <p class="sub">Clients show up in the Bids dropdown; engineering vendors show up in the RFQ list.</p>
+    <div class="field">
+      <label for="cp-name">Company name</label>
+      <input id="cp-name" type="text" placeholder="e.g. Brazos Steel Works">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="cp-type">Type</label>
+        <select id="cp-type"><option>Fabricator</option><option>Erector / GC</option><option>Engineering vendor</option></select>
+      </div>
+      <div class="field">
+        <label for="cp-contact">Contact email</label>
+        <input id="cp-contact" type="email" placeholder="estimating@company.com">
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="btn ghost" onclick="closeModal('m-company')">Cancel</button>
+      <button class="btn" onclick="saveCompany()">Add company</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- screen switching (hash-based so Back works) ---------- */
+var SCREENS = ['login','bids','bid-detail','billing','job-det','job-eng','job-inv','job-co','access','admin'];
+function show(id){
+  if (SCREENS.indexOf(id) === -1) id = 'login';
+  SCREENS.forEach(function(s){ document.getElementById(s).classList.toggle('on', s === id); });
+  document.querySelectorAll('.mock-strip a').forEach(function(a){
+    a.classList.toggle('on', a.getAttribute('data-s') === id);
+  });
+  window.scrollTo(0, 0);
+}
+function route(){ show((location.hash || '#login').slice(1)); }
+window.addEventListener('hashchange', route);
+route();
+function go(id){ show(id); try { history.pushState(null, '', '#' + id); } catch (err) {} }
+/* iPhone / file-preview fix: some viewers never fire hashchange, so switch screens directly on tap */
+document.addEventListener('click', function(e){
+  var t = e.target;
+  while (t && t !== document && !(t.tagName === 'A' && t.getAttribute('href') && t.getAttribute('href').charAt(0) === '#')) t = t.parentNode;
+  if (!t || t === document) return;
+  var id = t.getAttribute('href').slice(1);
+  if (SCREENS.indexOf(id) === -1) return;
+  e.preventDefault();
+  go(id);
+});
+
+/* ---------- modals ---------- */
+function openModal(id){ document.getElementById(id).hidden = false; }
+function closeModal(id){ document.getElementById(id).hidden = true; }
+document.querySelectorAll('.modal').forEach(function(m){
+  m.addEventListener('click', function(e){ if (e.target === m) m.hidden = true; });
+});
+
+/* ---------- hidden figures: eye icon + password ---------- */
+var FIGURES_PASSWORD = '7h2026';
+function eyeClick(){
+  if (document.body.classList.contains('locked')) {
+    document.getElementById('pass-err').hidden = true;
+    document.getElementById('pass-input').value = '';
+    openModal('m-pass');
+    document.getElementById('pass-input').focus();
+  } else {
+    document.body.classList.add('locked'); // hide again
+  }
+}
+function tryUnlock(){
+  var v = document.getElementById('pass-input').value;
+  if (v === FIGURES_PASSWORD) {
+    document.body.classList.remove('locked');
+    closeModal('m-pass');
+  } else {
+    document.getElementById('pass-err').hidden = false;
+  }
+}
+document.getElementById('pass-input').addEventListener('keydown', function(e){
+  if (e.key === 'Enter') tryUnlock();
+});
+
+/* ---------- bids: log new bid ---------- */
+var nextBid = 48;
+function fmtDate(v){
+  if (!v) return 'Dec 06';
+  var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var p = v.split('-');
+  return m[parseInt(p[1],10)-1] + ' ' + parseInt(p[2],10);
+}
+function saveBid(){
+  var no = '7H-B-2026-0' + nextBid;
+  nextBid++;
+  var client = document.getElementById('nb-client').value;
+  var project = document.getElementById('nb-project').value || 'Untitled project';
+  var recv = fmtDate(document.getElementById('nb-received').value);
+  var entered = fmtDate(document.getElementById('nb-entered').value);
+
+  var row = document.createElement('a');
+  row.className = 'trow cols-bids';
+  row.href = '#bid-detail';
+  function cell(cls, text){ var s = document.createElement('span'); if (cls) s.className = cls; s.textContent = text; return s; }
+  row.appendChild(cell('id', no));
+  var c = cell('', client); c.style.fontWeight = '500'; row.appendChild(c);
+  row.appendChild(cell('dim', project));
+  row.appendChild(cell('mono dim', recv));
+  var en = cell('mono dim', entered);
+  if (entered !== recv) { en.className = 'mono late'; en.textContent = entered + ' ·!'; en.title = 'Entered late — after the received date'; }
+  row.appendChild(en);
+  row.appendChild(cell('mono dim', '—'));
+  var amt = cell('mono r money', '—'); row.appendChild(amt);
+  var st = document.createElement('span'); var chip = document.createElement('span');
+  chip.className = 'chip recv'; chip.textContent = 'Received'; st.appendChild(chip); row.appendChild(st);
+
+  var host = document.getElementById('bid-rows');
+  host.insertBefore(row, host.firstChild);
+  document.getElementById('nb-number').textContent = '7H-B-2026-0' + nextBid;
+  document.getElementById('nb-project').value = '';
+  closeModal('m-newbid');
+  go('bids');
+}
+
+/* ---------- bid detail: accept / not accepted ---------- */
+function bidDecide(d){
+  var chip = document.getElementById('bid-chip');
+  document.getElementById('bid-banner-ok').hidden = d !== 'accepted';
+  document.getElementById('bid-banner-no').hidden = d !== 'declined';
+  document.getElementById('bid-actions').hidden = d !== 'pending';
+  document.getElementById('bid-undo').hidden = d === 'pending';
+  chip.className = 'chip ' + (d === 'accepted' ? 'ok' : d === 'declined' ? 'no' : 'sent');
+  chip.style.padding = '5px 12px'; chip.style.fontSize = '12.5px';
+  chip.textContent = d === 'accepted' ? 'Accepted' : d === 'declined' ? 'Not accepted' : 'Quote sent — awaiting decision';
+  document.getElementById('bid-tl-now').textContent =
+      d === 'accepted' ? 'Accepted — allotted to Billing as 7H-P-120'
+    : d === 'declined' ? 'Not accepted — archived with reason'
+    : 'Awaiting Apex decision';
+}
+
+/* ---------- engineering: multiple engineer quotes, accept one ---------- */
+var vendors = [
+  { name: 'Calc & Weld Engineering PLLC', quote: '$4,200', lead: '5 days' },
+  { name: 'SteelCalc Partners',           quote: '$4,650', lead: '4 days' },
+  { name: 'MidTex Engineering Co',        quote: '$3,980', lead: '8 days' }
+];
+var vendorSelected = 0;
+function renderVendors(){
+  var host = document.getElementById('vendor-rows');
+  host.textContent = '';
+  vendors.forEach(function(v, i){
+    var row = document.createElement('div');
+    row.className = 'trow cols-vendors';
+    if (i === vendorSelected) row.style.background = '#F3F9F5';
+
+    var name = document.createElement('span'); name.style.fontWeight = '500'; name.textContent = v.name;
+    var q = document.createElement('span'); q.className = 'mono r money'; q.textContent = v.quote;
+    var lead = document.createElement('span'); lead.className = 'mono dim'; lead.textContent = v.lead;
+
+    var dec = document.createElement('span');
+    dec.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
+    if (i === vendorSelected) {
+      var chip = document.createElement('span');
+      chip.className = 'chip ok'; chip.textContent = 'Accepted — PO 7H-PO-2214';
+      dec.appendChild(chip);
+    } else {
+      var chip2 = document.createElement('span');
+      chip2.className = 'chip grey'; chip2.textContent = 'Not selected';
+      var b = document.createElement('button');
+      b.className = 'btn ghost sm'; b.textContent = 'Accept this quote';
+      b.onclick = function(){
+        vendorSelected = i;
+        document.getElementById('po-vendor').textContent = v.name;
+        document.getElementById('po-amount').textContent = v.quote;
+        renderVendors();
+      };
+      dec.appendChild(chip2); dec.appendChild(b);
+    }
+    row.appendChild(name); row.appendChild(q); row.appendChild(lead); row.appendChild(dec);
+    host.appendChild(row);
+  });
+}
+renderVendors();
+
+/* ---------- change orders: log new CO ---------- */
+var nextCO = 2;
+function saveCO(){
+  var no = 'CO-0' + nextCO; nextCO++;
+  var desc = document.getElementById('co-desc').value || 'Scope change (description pending)';
+  var date = fmtDate(document.getElementById('co-date').value);
+  var by = document.getElementById('co-by').value;
+  var hrs = document.getElementById('co-hrs').value || '0';
+  var val = document.getElementById('co-value').value;
+  var eng = document.getElementById('co-eng').value;
+
+  var card = document.createElement('section');
+  card.className = 'card';
+  card.style.cssText = 'border-top:3px solid var(--steel);gap:14px;flex:1 1 400px;min-width:0';
+
+  var head = document.createElement('div');
+  head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:12px';
+  var h3 = document.createElement('h3');
+  h3.style.cssText = 'margin:0;font-size:15px;font-weight:600';
+  var idspan = document.createElement('span'); idspan.className = 'id'; idspan.style.fontSize = '13px'; idspan.textContent = no;
+  h3.appendChild(idspan); h3.appendChild(document.createTextNode(' · ' + desc.slice(0, 40) + (desc.length > 40 ? '…' : '')));
+  var chip = document.createElement('span'); chip.className = 'chip grey'; chip.textContent = 'Draft';
+  head.appendChild(h3); head.appendChild(chip);
+
+  var kv = document.createElement('div');
+  kv.className = 'kv'; kv.style.gridTemplateColumns = '150px minmax(0,1fr)';
+  function kvrow(k, vEl){
+    var ks = document.createElement('span'); ks.className = 'k'; ks.textContent = k;
+    kv.appendChild(ks); kv.appendChild(vEl);
+  }
+  function txt(t, cls){ var s = document.createElement('span'); if (cls) s.className = cls; s.textContent = t; return s; }
+  kvrow('Raised', txt(date + ', 2026', 'mono'));
+  kvrow('Change', txt(desc));
+  kvrow('Raised by', txt(by));
+  kvrow('Added detailing', txt(hrs + ' hrs'));
+  kvrow('Added value', txt(val ? '+$' + Number(val).toLocaleString('en-US') : 'TBD', 'mono money'));
+  if (eng) kvrow('Engineering re-check', txt('+$' + Number(eng).toLocaleString('en-US') + ' · revision PO draft', 'mono money'));
+
+  card.appendChild(head); card.appendChild(kv);
+  document.getElementById('co-list').appendChild(card);
+  document.getElementById('co-number').textContent = 'CO-0' + nextCO;
+  document.getElementById('co-desc').value = '';
+  document.getElementById('co-hrs').value = '';
+  document.getElementById('co-value').value = '';
+  document.getElementById('co-eng').value = '';
+  closeModal('m-co');
+}
+
+/* ---------- team access: module toggles + invite ---------- */
+var members = [
+  { name:'S. Patel',    email:'s.patel@sevenh-inc.com',    role:'Estimator',       bids:true,  billing:false, invited:false },
+  { name:'D. Ortiz',    email:'d.ortiz@sevenh-inc.com',    role:'Estimator',       bids:true,  billing:false, invited:false },
+  { name:'M. Reyes',    email:'m.reyes@sevenh-inc.com',    role:'Project manager', bids:false, billing:true,  invited:false },
+  { name:'A. Kulkarni', email:'a.kulkarni@sevenh-inc.com', role:'Project manager', bids:false, billing:true,  invited:false },
+  { name:'R. Chen',     email:'r.chen@sevenh-inc.com',     role:'Accounts',        bids:false, billing:true,  invited:false }
+];
+function renderMembers(){
+  var host = document.getElementById('member-rows');
+  host.textContent = '';
+  members.forEach(function(m, i){
+    var row = document.createElement('div');
+    row.className = 'trow cols-access';
+
+    var who = document.createElement('span');
+    who.style.cssText = 'display:flex;flex-direction:column;gap:1px';
+    var n = document.createElement('span'); n.style.fontWeight = '600'; n.textContent = m.name;
+    if (m.invited) {
+      var inv = document.createElement('span'); inv.className = 'chip sent';
+      inv.style.marginLeft = '8px'; inv.textContent = 'Invite sent';
+      n.appendChild(inv);
+    }
+    var e = document.createElement('span'); e.className = 'faint'; e.style.fontSize = '12px'; e.textContent = m.email;
+    who.appendChild(n); who.appendChild(e);
+
+    var role = document.createElement('span'); role.className = 'dim'; role.textContent = m.role;
+
+    function toggleCell(key, label){
+      var cell = document.createElement('span');
+      var b = document.createElement('button');
+      b.className = 'toggle' + (m[key] ? ' on' : '');
+      b.textContent = m[key] ? label + ' ✓' : '+ ' + label;
+      b.setAttribute('aria-label', (m[key] ? 'Remove ' : 'Grant ') + label + ' access for ' + m.name);
+      b.onclick = function(){ members[i][key] = !members[i][key]; renderMembers(); };
+      cell.appendChild(b);
+      return cell;
+    }
+
+    var sees = document.createElement('span');
+    sees.style.fontSize = '12.5px';
+    sees.textContent = m.bids && m.billing ? 'Bids + Billing' : m.bids ? 'Bids only' : m.billing ? 'Billing only' : 'Nothing — sign-in blocked';
+    sees.style.color = (m.bids || m.billing) ? 'var(--soft)' : 'var(--red)';
+
+    row.appendChild(who); row.appendChild(role);
+    row.appendChild(toggleCell('bids', 'Bids'));
+    row.appendChild(toggleCell('billing', 'Billing'));
+    row.appendChild(sees);
+    host.appendChild(row);
+  });
+  var t = document.getElementById('t-members');
+  if (t) t.textContent = members.length + 1; /* +1 for the admin */
+}
+function sendInvite(){
+  members.push({
+    name: document.getElementById('iv-name').value || 'New member',
+    email: document.getElementById('iv-email').value || 'pending@sevenh-inc.com',
+    role: document.getElementById('iv-role').value,
+    bids: document.getElementById('iv-bids').checked,
+    billing: document.getElementById('iv-billing').checked,
+    invited: true
+  });
+  renderMembers();
+  document.getElementById('iv-name').value = '';
+  document.getElementById('iv-email').value = '';
+  closeModal('m-invite');
+  go('access');
+}
+renderMembers();
+
+/* ---------- admin: companies ---------- */
+var companies = [
+  { name:'Apex Steel Fabricators',        type:'Fabricator',         contact:'estimating@apexsteel.com',  bids:'2', jobs:'1' },
+  { name:'Lonestar Metalworks',           type:'Fabricator',         contact:'quotes@lonestarmw.com',     bids:'2', jobs:'1' },
+  { name:'Gulf Coast Steel',              type:'Fabricator',         contact:'bids@gcsfab.com',           bids:'1', jobs:'1' },
+  { name:'Summit Erectors',               type:'Erector / GC',       contact:'pm@summiterectors.com',     bids:'1', jobs:'1' },
+  { name:'Calc & Weld Engineering PLLC',  type:'Engineering vendor', contact:'rfq@calcweld.com',          bids:'—', jobs:'1 PO' }
+];
+function renderCompanies(){
+  var host = document.getElementById('company-rows');
+  host.textContent = '';
+  companies.forEach(function(c){
+    var row = document.createElement('div');
+    row.className = 'trow cols-companies';
+    function cell(cls, text){ var s = document.createElement('span'); if (cls) s.className = cls; s.textContent = text; return s; }
+    var n = cell('', c.name); n.style.fontWeight = '500'; row.appendChild(n);
+    row.appendChild(cell('dim', c.type));
+    row.appendChild(cell('faint', c.contact));
+    row.appendChild(cell('mono r', c.bids));
+    row.appendChild(cell('mono r', c.jobs));
+    var st = document.createElement('span'); var chip = document.createElement('span');
+    chip.className = 'chip ok'; chip.textContent = 'Active'; st.appendChild(chip); row.appendChild(st);
+    host.appendChild(row);
+  });
+  var t = document.getElementById('t-companies');
+  if (t) t.textContent = companies.length;
+}
+function saveCompany(){
+  var name = document.getElementById('cp-name').value || 'New company';
+  companies.push({
+    name: name,
+    type: document.getElementById('cp-type').value,
+    contact: document.getElementById('cp-contact').value || '—',
+    bids: '0', jobs: '0'
+  });
+  renderCompanies();
+  /* new clients also appear in the Bids dropdowns */
+  ['f-client','nb-client'].forEach(function(id){
+    var sel = document.getElementById(id);
+    var o = document.createElement('option'); o.textContent = name; sel.appendChild(o);
+  });
+  document.getElementById('cp-name').value = '';
+  document.getElementById('cp-contact').value = '';
+  closeModal('m-company');
+}
+renderCompanies();
+</script>
+</body>
+</html>
